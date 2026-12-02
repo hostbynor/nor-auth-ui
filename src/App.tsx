@@ -165,9 +165,23 @@ export function App() {
     else setCookiePref('nor_lang', next);
   };
 
-  const handleChallengeResponse = (data: FlowChallenge) => {
+  const handleChallengeResponse = async (data: FlowChallenge) => {
     if (data.component === 'xak-flow-redirect' && data.to) {
       window.NorAudio?.play('form-success', false);
+      if (flowSlug.includes('invalidation')) {
+        const appLogouts = [
+          'https://kaiwatube.hostbynor.id.vn/api/auth/logout',
+          'https://boardgames.hostbynor.id.vn/api/auth/logout',
+        ];
+        await Promise.race([
+          Promise.allSettled(
+            appLogouts.map((url) =>
+              fetch(url, { method: 'POST', credentials: 'include', mode: 'no-cors' }),
+            ),
+          ),
+          new Promise((r) => setTimeout(r, 450)),
+        ]);
+      }
       window.location.assign(data.to);
       return;
     }
