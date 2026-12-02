@@ -483,25 +483,58 @@ export function App() {
     );
   };
 
+  const [soundOn, setSoundOn] = useState<boolean>(() => {
+    try {
+      return Boolean((window as unknown as { NorAudio?: { isEnabled?: () => boolean } }).NorAudio?.isEnabled?.());
+    } catch {
+      return false;
+    }
+  });
+
+  const toggleSound = () => {
+    const audio = (window as unknown as { NorAudio?: { toggle?: () => boolean; play?: (k: string, f?: boolean) => void } }).NorAudio;
+    if (audio?.toggle) {
+      const next = audio.toggle();
+      setSoundOn(Boolean(next));
+      if (next) audio.play?.('click', false);
+    } else {
+      setSoundOn((s) => !s);
+    }
+  };
+
   return (
-    <>
-      <header className="topbar">
-        <a className="brand" href="https://hostbynor.id.vn">
-          <span className="brand-mark">n_</span>
-          <span>HostByNor</span>
-        </a>
-        <div className="topbar-actions">
-          <button type="button" className="icon-btn" onClick={toggleTheme} aria-label="Toggle theme">
-            {theme === 'dark' ? '◐' : '◑'}
-          </button>
-          <button type="button" className="icon-btn" onClick={toggleLang} aria-label="Toggle language">
-            {lang.toUpperCase()}
-          </button>
-        </div>
-      </header>
-      <main className="stage">
-        <section className="card">{renderCardBody()}</section>
+    <div className="auth-shell">
+      <div className="hud-tl">
+        <span className="rec-dot" />
+        <span>REC // SSO</span>
+      </div>
+
+      <div className="hud-tr">
+        <button type="button" className="hud-btn" onClick={toggleTheme} aria-label="Toggle theme">
+          {theme === 'dark' ? 'DARK' : 'LIGHT'}
+        </button>
+        <button type="button" className="hud-btn" onClick={toggleLang} aria-label="Toggle language">
+          {lang.toUpperCase()}
+        </button>
+      </div>
+
+      <div className="hud-bl">HOSTBYNOR.ID.VN</div>
+
+      <div className="hud-br">
+        <button type="button" className="hud-btn" onClick={toggleSound}>
+          {soundOn ? '♪ SOUND ON' : '♪ SOUND OFF'}
+        </button>
+      </div>
+
+      <main className="card-wrap">
+        <section className="card">
+          <div className="nor-logo">
+            nor<b>_</b>
+            <i />
+          </div>
+          {renderCardBody()}
+        </section>
       </main>
-    </>
+    </div>
   );
 }
