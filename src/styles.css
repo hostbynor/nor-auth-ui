@@ -13,16 +13,18 @@
   --font-osd: 'VT323', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   --bg: var(--noir);
-  --surface: rgba(27, 27, 30, 0.72);
+  --surface: var(--than);
   --text: var(--nga);
   --muted: var(--bac);
-  --border: rgba(233, 231, 224, 0.18);
+  --border: rgba(233, 231, 224, 0.2);
   --border-strong: rgba(233, 231, 224, 0.45);
   --btn-primary-bg: var(--nga);
   --btn-primary-text: var(--noir);
-  --btn-primary-hover: #ffffff;
-  --error: #ff5c52;
-  --error-bg: rgba(229, 55, 43, 0.14);
+  --btn-primary-hover: #f4f3ee;
+  --danger: #ff8a80;
+  --danger-bg: rgba(229, 55, 43, 0.14);
+  --ok: #6fcf8e;
+  color-scheme: dark;
 }
 
 [data-theme='light'] {
@@ -30,16 +32,20 @@
   --surface: var(--nga-paper);
   --text: var(--noir);
   --muted: var(--chi);
-  --border: rgba(11, 11, 12, 0.18);
-  --border-strong: rgba(11, 11, 12, 0.45);
+  --border: rgba(11, 11, 12, 0.2);
+  --border-strong: var(--chi);
   --btn-primary-bg: var(--noir);
   --btn-primary-text: var(--nga);
   --btn-primary-hover: var(--than);
-  --error: #c8281d;
-  --error-bg: rgba(229, 55, 43, 0.08);
+  --danger: #a8221a;
+  --danger-bg: rgba(229, 55, 43, 0.08);
+  --ok: #1e6b3a;
+  color-scheme: light;
 }
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
@@ -52,7 +58,7 @@ body {
   color: var(--text);
   font-family: var(--font-sans);
   font-weight: 300;
-  line-height: 1.65;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -75,32 +81,21 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 76px 20px;
+  padding: 72px 20px;
   overflow-x: hidden;
 }
 
-[data-theme='dark'] .auth-shell::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 10;
-  background: repeating-linear-gradient(
-    0deg,
-    rgba(136, 136, 136, 0.07) 0 1px,
-    transparent 1px 3px
-  );
+.auth-shell.is-popup {
+  padding: 56px 16px 24px;
 }
 
-/* 4-corner HUD matching Nor Concept.html */
 .hud-tl,
 .hud-tr,
-.hud-bl,
-.hud-br {
+.hud-bl {
   position: fixed;
   z-index: 20;
   font-family: var(--font-osd);
-  font-size: 20px;
+  font-size: 19px;
   line-height: 1;
   letter-spacing: 0.06em;
   color: var(--text);
@@ -115,22 +110,17 @@ body {
 }
 
 .hud-tr {
-  top: 14px;
-  right: 20px;
+  top: 12px;
+  right: 16px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
 .hud-bl {
-  bottom: 18px;
+  bottom: 16px;
   left: 20px;
   color: var(--muted);
-}
-
-.hud-br {
-  bottom: 14px;
-  right: 20px;
 }
 
 .rec-dot {
@@ -144,31 +134,33 @@ body {
 
 .hud-btn {
   font-family: var(--font-osd);
-  font-size: 19px;
+  font-size: 18px;
   line-height: 1;
   letter-spacing: 0.06em;
   color: var(--text);
   background: transparent;
   border: 1px solid var(--border);
-  padding: 6px 10px;
+  min-height: 36px;
+  padding: 6px 12px;
   cursor: pointer;
-  transition: border-color 0.15s ease, color 0.15s ease;
+  transition: border-color 160ms ease, color 160ms ease;
 }
 
 .hud-btn:hover {
   border-color: var(--text);
 }
 
-/* Signature nor_• logo */
 .nor-logo {
   display: inline-block;
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: 32px;
+  font-size: 30px;
   line-height: 1;
   letter-spacing: -0.02em;
   white-space: nowrap;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+  color: var(--text);
+  text-decoration: none;
 }
 
 .nor-logo b {
@@ -196,27 +188,42 @@ body {
 .card {
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 36px 32px;
-  backdrop-filter: blur(8px);
+  padding: 32px 28px;
+}
+
+.card-head {
+  margin-bottom: 20px;
+}
+
+.pill {
+  display: inline-block;
+  font-family: var(--font-osd);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 2px 8px;
+  margin-bottom: 12px;
 }
 
 h1 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: var(--font-serif);
   font-weight: 300;
-  font-size: clamp(28px, 4vw, 38px);
-  line-height: 1.12;
+  font-size: clamp(26px, 4vw, 34px);
+  line-height: 1.15;
   letter-spacing: -0.01em;
 }
 
 .subtitle {
-  margin: 0 0 28px;
+  margin: 0;
   color: var(--muted);
   font-size: 14px;
 }
 
 .field {
-  margin-bottom: 18px;
+  margin-bottom: 16px;
 }
 
 .field label {
@@ -229,33 +236,52 @@ h1 {
   margin-bottom: 6px;
 }
 
-.field input {
+.field input[type='text'],
+.field input[type='password'],
+.field input[type='email'] {
   width: 100%;
-  padding: 12px 14px;
+  min-height: 44px;
+  padding: 10px 12px;
   background: var(--bg);
   border: 1px solid var(--border);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 15px;
-  font-weight: 300;
+  font-weight: 400;
   outline: none;
-  transition: border-color 0.15s ease;
+  transition: border-color 160ms ease;
 }
 
 .field input:focus {
   border-color: var(--rec);
 }
 
+.field-checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.field-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--rec);
+}
+
 .btn {
   width: 100%;
-  padding: 13px 16px;
+  min-height: 44px;
+  padding: 11px 16px;
   border: 1px solid transparent;
   font-family: var(--font-osd);
   font-size: 21px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  transition: background-color 160ms ease, border-color 160ms ease, opacity 160ms ease;
 }
 
 .btn:disabled {
@@ -283,17 +309,39 @@ h1 {
   border-color: var(--text);
 }
 
-.link-row {
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 6px 10px;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--font-osd);
+  font-size: 16px;
+  cursor: pointer;
+  transition: border-color 160ms ease;
+}
+
+.icon-btn:hover {
+  border-color: var(--text);
+}
+
+.links-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   margin-top: 18px;
+  flex-wrap: wrap;
 }
 
 .link-btn {
   background: none;
   border: none;
-  padding: 0;
+  padding: 6px 0;
   color: var(--muted);
   font-family: var(--font-sans);
   font-size: 13px;
@@ -306,35 +354,78 @@ h1 {
   color: var(--text);
 }
 
-.alert-error {
-  background: var(--error-bg);
-  border: 1px solid var(--error);
-  color: var(--error);
+.error-box {
+  background: var(--danger-bg);
+  border: 1px solid var(--danger);
+  color: var(--danger);
   padding: 10px 12px;
   font-size: 13px;
-  margin-bottom: 18px;
+  margin-bottom: 16px;
+  word-break: break-word;
 }
 
-.user-pill {
+.info-box {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 10px 14px;
+  gap: 12px;
+  padding: 12px 14px;
   background: var(--bg);
   border: 1px solid var(--border);
-  margin-bottom: 18px;
-  font-size: 14px;
+  margin-bottom: 12px;
 }
 
-.perm-list {
-  margin: 0 0 22px;
-  padding-left: 18px;
+.info-box-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-strong);
+  font-family: var(--font-osd);
+  font-size: 18px;
+  color: var(--text);
+  flex-shrink: 0;
+}
+
+.info-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.info-sub {
+  font-size: 12px;
   color: var(--muted);
-  font-size: 14px;
 }
 
-.perm-list li {
-  margin-bottom: 6px;
+.perms {
+  list-style: none;
+  margin: 14px 0 20px;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.perms li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.perm-check {
+  color: var(--ok);
+  font-weight: 600;
 }
 
 .spinner {
@@ -353,11 +444,19 @@ h1 {
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .rec-dot,
+  .nor-logo b,
+  .spinner {
+    animation: none;
+  }
+}
+
 @media (max-width: 600px) {
   .hud-bl {
     display: none;
   }
   .card {
-    padding: 28px 20px;
+    padding: 24px 18px;
   }
 }
