@@ -67,6 +67,7 @@ interface FlowChallenge {
 
 const THEME_STORAGE_KEY = 'nor_auth_theme';
 const LANG_STORAGE_KEY = 'nor_auth_lang';
+const POPUP_STORAGE_KEY = 'nor_auth_popup';
 
 const COPY = {
   vi: {
@@ -173,9 +174,22 @@ function isSafeRedirectUrl(raw: string | undefined): raw is string {
 
 function isPopupDisplay(): boolean {
   const params = new URLSearchParams(window.location.search);
-  if (params.get('display') === 'popup') return true;
   const nextVal = params.get('next') || '';
-  return nextVal.includes('display=popup') || Boolean(window.opener);
+  const detected =
+    params.get('display') === 'popup' ||
+    nextVal.includes('display=popup') ||
+    Boolean(window.opener);
+  if (detected) {
+    try {
+      sessionStorage.setItem(POPUP_STORAGE_KEY, '1');
+    } catch {}
+    return true;
+  }
+  try {
+    return sessionStorage.getItem(POPUP_STORAGE_KEY) === '1';
+  } catch {
+    return false;
+  }
 }
 
 function extractError(c: FlowChallenge | null): string | null {
@@ -456,14 +470,18 @@ export function App() {
       window.location.assign(data.to);
       return;
     }
+    const nextError = extractError(data);
+    const sameComponent = challenge?.component === data.component;
     setChallenge(data);
-    setError(extractError(data));
+    setError(nextError);
     if (data.fields) {
       const init: Record<string, string> = {};
       for (const f of data.fields) {
         init[f.field_key] = f.initial_value ?? '';
       }
       setFormValues(init);
+    } else if (data.component === 'ak-stage-identification' && sameComponent && nextError) {
+      setFormValues((prev) => ({ uid_field: prev.uid_field || '' }));
     } else {
       setFormValues({});
     }
@@ -542,15 +560,41 @@ export function App() {
     } else if (challenge.component === 'ak-stage-authenticator-validate') {
       void submitStage({ code: (formValues.code || '').trim() });
     } else if (challenge.component === 'ak-stage-prompt') {
-      void submitStage(formValues);
+      const payload: Record<string, unknown> = { ...formValues };
+      for (const f of challenge.fields || []) {
+        if (f.type === 'checkbox') {
+          payload[f.field_key] = formValues[f.field_key] === 'true';
+        }
+      }
+      void submitStage(payload);
     }
   };
 
+  const resetToLogin = async () => {
+    await fetch(challenge?.flow_info?.cancel_url || '/flows/-/cancel/', {
+      credentials: 'same-origin',
+    }).catch(() => {});
+    window.location.assign(
+      rawQuery
+        ? `/if/flow/default-authentication-flow/?${rawQuery}`
+        : '/if/flow/default-authentication-flow/'
+    );
+  };
+
   const handleSourceLogin = (source: FlowSource) => {
-    const targetUrl = source.challenge?.to || source.challenge?.url;
-    if (isSafeRedirectUrl(targetUrl)) {
-      window.location.assign(targetUrl);
+    let targetUrl = source.challenge?.to || source.challenge?.url;
+    if (!isSafeRedirectUrl(targetUrl)) return;
+    if (targetUrl.startsWith('/source/oauth/login/')) {
+      const parsed = new URL(targetUrl, window.location.origin);
+      if (!parsed.searchParams.has('next')) {
+        const currentNext = new URLSearchParams(window.location.search).get('next');
+        if (currentNext) {
+          parsed.searchParams.set('next', currentNext);
+          targetUrl = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+        }
+      }
     }
+    window.location.assign(targetUrl);
   };
 
   const renderError = () =>
@@ -811,13 +855,7 @@ export function App() {
             <button
               type="button"
               className="link-btn"
-              onClick={() =>
-                window.location.assign(
-                  rawQuery
-                    ? `/if/flow/default-authentication-flow/?${rawQuery}`
-                    : '/if/flow/default-authentication-flow/'
-                )
-              }
+              onClick={() => void resetToLogin()}
             >
               {t.backToLogin}
             </button>
@@ -913,13 +951,7 @@ export function App() {
             <button
               type="button"
               className="link-btn"
-              onClick={() =>
-                window.location.assign(
-                  rawQuery
-                    ? `/if/flow/default-authentication-flow/?${rawQuery}`
-                    : '/if/flow/default-authentication-flow/'
-                )
-              }
+              onClick={() => void resetToLogin()}
             >
               {t.backToLogin}
             </button>
@@ -997,7 +1029,7 @@ export function App() {
             <button
               type="button"
               className="link-btn"
-              onClick={() => window.location.assign('/if/flow/default-authentication-flow/')}
+              onClick={() => void resetToLogin()}
             >
               {t.backToLogin}
             </button>
@@ -1023,7 +1055,7 @@ export function App() {
             <button
               type="button"
               className="link-btn"
-              onClick={() => window.location.assign('/if/flow/default-authentication-flow/')}
+              onClick={() => void resetToLogin()}
             >
               {t.backToLogin}
             </button>
@@ -1045,7 +1077,7 @@ export function App() {
           <button
             type="button"
             className="link-btn"
-            onClick={() => window.location.assign('/if/flow/default-authentication-flow/')}
+            onClick={() => void resetToLogin()}
           >
             {t.backToLogin}
           </button>
