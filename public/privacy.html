@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Privacy Policy · HostByNor SSO</title>
+    <link rel="icon" type="image/svg+xml" href="/auth-ui/favicon.svg?v=2" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/auth-ui/favicon-32x32.png?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/auth-ui/apple-touch-icon.png?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #09090b;
+        --surface: #111114;
+        --text: #fafafa;
+        --text-secondary: #a1a1aa;
+        --text-muted: #71717a;
+        --border: rgba(255, 255, 255, 0.085);
+        --accent: #6366f1;
+        --glow: radial-gradient(65% 40% at 50% 0%, rgba(99, 102, 241, 0.14) 0%, rgba(56, 189, 248, 0.04) 45%, transparent 100%);
+        color-scheme: dark;
+      }
+
+      @media (prefers-color-scheme: light) {
+        :root {
+          --bg: #fafafa;
+          --surface: #ffffff;
+          --text: #09090b;
+          --text-secondary: #52525b;
+          --text-muted: #71717a;
+          --border: rgba(9, 9, 11, 0.09);
+          --accent: #4f46e5;
+          --glow: radial-gradient(65% 40% at 50% 0%, rgba(79, 70, 229, 0.07) 0%, rgba(2, 132, 199, 0.025) 45%, transparent 100%);
+          color-scheme: light;
+        }
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+        font-size: 14.5px;
+        line-height: 1.65;
+        -webkit-font-smoothing: antialiased;
+        padding: 48px 20px 64px;
+      }
+
+      body::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        background: var(--glow);
+        pointer-events: none;
+        z-index: -1;
+      }
+
+      .wrap {
+        max-width: 680px;
+        margin: 0 auto;
+      }
+
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 36px 32px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        text-decoration: none;
+        color: var(--text);
+        margin-bottom: 24px;
+      }
+
+      .brand img {
+        width: 30px;
+        height: 30px;
+        border-radius: 8px;
+      }
+
+      .brand span {
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+      }
+
+      h1 {
+        margin: 0 0 6px;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        line-height: 1.25;
+      }
+
+      .updated {
+        margin: 0 0 28px;
+        font-size: 13px;
+        color: var(--text-muted);
+      }
+
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 16px;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+      }
+
+      p,
+      li {
+        color: var(--text-secondary);
+        margin: 0 0 12px;
+      }
+
+      ul {
+        margin: 0 0 14px;
+        padding-left: 20px;
+      }
+
+      hr {
+        border: 0;
+        border-top: 1px solid var(--border);
+        margin: 32px 0;
+      }
+
+      a {
+        color: var(--text);
+        text-underline-offset: 3px;
+      }
+
+      .footer {
+        margin-top: 20px;
+        text-align: center;
+        font-size: 12.5px;
+        color: var(--text-muted);
+      }
+
+      .footer a {
+        color: var(--text-secondary);
+        text-decoration: none;
+      }
+
+      .footer a:hover {
+        color: var(--text);
+        text-decoration: underline;
+      }
+
+      @media (max-width: 480px) {
+        body {
+          padding: 28px 14px 48px;
+        }
+        .card {
+          padding: 26px 20px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <article class="card">
+        <a class="brand" href="https://hostbynor.id.vn">
+          <img src="/auth-ui/favicon.svg?v=2" alt="HostByNor" />
+          <span>HostByNor SSO</span>
+        </a>
+
+        <h1>Chính sách Quyền riêng tư · Privacy Policy</h1>
+        <p class="updated">Cập nhật lần cuối / Last updated: 2026</p>
+
+        <h2>Tiếng Việt</h2>
+        <p>
+          <strong>HostByNor SSO</strong> (<code>auth.hostbynor.id.vn</code>) cung cấp dịch vụ đăng nhập tập trung
+          cho các ứng dụng thuộc hệ sinh thái <code>*.hostbynor.id.vn</code>.
+        </p>
+        <ul>
+          <li>
+            <strong>Dữ liệu thu thập:</strong> Khi bạn đăng nhập bằng Google, chúng tôi chỉ thu thập thông tin hồ sơ
+            cơ bản gồm <em>địa chỉ email, tên hiển thị và ảnh đại diện</em> để tạo và duy trì phiên đăng nhập.
+          </li>
+          <li>
+            <strong>Mục đích sử dụng:</strong> Dữ liệu chỉ được dùng cho xác thực tài khoản và đồng bộ phiên giữa các
+            ứng dụng trên <code>*.hostbynor.id.vn</code>.
+          </li>
+          <li>
+            <strong>Cam kết bảo mật:</strong> Chúng tôi <strong>không bao giờ</strong> bán, cho thuê hoặc chia sẻ dữ
+            liệu cá nhân của bạn cho bên thứ ba vì mục đích quảng cáo hay thương mại.
+          </li>
+          <li>
+            <strong>Liên hệ &amp; xóa dữ liệu:</strong> Mọi yêu cầu hỗ trợ hoặc xóa tài khoản/dữ liệu, vui lòng liên hệ
+            <a href="mailto:noir.phuc@gmail.com">noir.phuc@gmail.com</a>.
+          </li>
+        </ul>
+
+        <hr />
+
+        <h2>English</h2>
+        <p>
+          <strong>HostByNor SSO</strong> (<code>auth.hostbynor.id.vn</code>) provides centralized authentication across
+          applications hosted on <code>*.hostbynor.id.vn</code>.
+        </p>
+        <ul>
+          <li>
+            <strong>Data collected:</strong> When you sign in with Google, we only collect basic Google profile
+            information — <em>email address, display name, and avatar</em> — to identify your account and maintain your
+            sign-in session.
+          </li>
+          <li>
+            <strong>How we use it:</strong> Your information is used solely for authentication and single sign-on
+            access across <code>*.hostbynor.id.vn</code> services.
+          </li>
+          <li>
+            <strong>No data selling:</strong> We <strong>never</strong> sell, rent, or share your personal data with
+            third-party advertisers or data brokers.
+          </li>
+          <li>
+            <strong>Contact &amp; deletion requests:</strong> For privacy questions or to request deletion of your
+            account and associated data, contact <a href="mailto:noir.phuc@gmail.com">noir.phuc@gmail.com</a>.
+          </li>
+        </ul>
+      </article>
+
+      <footer class="footer">
+        <a href="/if/flow/default-authentication-flow/">← Quay lại đăng nhập / Back to sign in</a>
+      </footer>
+    </main>
+  </body>
+</html>
